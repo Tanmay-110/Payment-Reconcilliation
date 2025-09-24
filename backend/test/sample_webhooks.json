@@ -1,0 +1,91 @@
+{
+  "webhooks": [
+    {
+      "name": "Successful Payment - Order ORD001",
+      "description": "Complete payment for order ORD001",
+      "data": {
+        "order_id": "ORD001",
+        "amount": 100.00,
+        "status": "success",
+        "gateway_id": "GATEWAY_RAZORPAY_001"
+      },
+      "expected_result": "Order status should change to 'paid'"
+    },
+    {
+      "name": "Failed Payment - Order ORD002",
+      "description": "Payment failed for order ORD002",
+      "data": {
+        "order_id": "ORD002",
+        "amount": 250.50,
+        "status": "failed",
+        "gateway_id": "GATEWAY_RAZORPAY_002"
+      },
+      "expected_result": "Order status should change to 'payment_failed'"
+    },
+    {
+      "name": "Partial Payment - Order ORD003",
+      "description": "Partial payment for order ORD003",
+      "data": {
+        "order_id": "ORD003",
+        "amount": 125.25,
+        "status": "partial",
+        "gateway_id": "GATEWAY_RAZORPAY_003"
+      },
+      "expected_result": "Order status should change to 'partially_paid'"
+    },
+    {
+      "name": "Stripe Success Payment",
+      "description": "Successful payment via Stripe",
+      "data": {
+        "order_id": "ORD004",
+        "amount": 500.00,
+        "status": "success",
+        "gateway_id": "GATEWAY_STRIPE_001"
+      },
+      "expected_result": "Order status should change to 'paid'"
+    },
+    {
+      "name": "Duplicate Webhook Test",
+      "description": "Test idempotency - same webhook twice",
+      "data": {
+        "order_id": "ORD001",
+        "amount": 100.00,
+        "status": "success",
+        "gateway_id": "GATEWAY_RAZORPAY_001"
+      },
+      "expected_result": "Should return 'already processed' message"
+    },
+    {
+      "name": "Large Amount Payment",
+      "description": "High value payment",
+      "data": {
+        "order_id": "ORD005",
+        "amount": 10000.00,
+        "status": "success",
+        "gateway_id": "GATEWAY_RAZORPAY_004"
+      },
+      "expected_result": "Order status should change to 'paid'"
+    },
+    {
+      "name": "Pending Payment",
+      "description": "Payment in pending state",
+      "data": {
+        "order_id": "ORD006",
+        "amount": 75.25,
+        "status": "pending",
+        "gateway_id": "GATEWAY_RAZORPAY_005"
+      },
+      "expected_result": "Order status should remain unchanged"
+    }
+  ],
+  "curl_examples": [
+    {
+      "name": "Basic Webhook Call",
+      "command": "curl -X POST http://localhost:3001/webhook/payment \\\n  -H 'Content-Type: application/json' \\\n  -H 'x-payment-signature: simulated-signature' \\\n  -d '{\n    \"order_id\": \"ORD001\",\n    \"amount\": 100.00,\n    \"status\": \"success\",\n    \"gateway_id\": \"GATEWAY_001\"\n  }'"
+    },
+    {
+      "name": "Failed Payment Webhook",
+      "command": "curl -X POST http://localhost:3001/webhook/payment \\\n  -H 'Content-Type: application/json' \\\n  -H 'x-payment-signature: simulated-signature' \\\n  -d '{\n    \"order_id\": \"ORD002\",\n    \"amount\": 250.50,\n    \"status\": \"failed\",\n    \"gateway_id\": \"GATEWAY_002\"\n  }'"
+    }
+  ]
+}

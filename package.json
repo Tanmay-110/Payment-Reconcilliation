@@ -1,0 +1,35 @@
+{
+  "name": "payment-reconciliation-engine",
+  "version": "1.0.0",
+  "description": "A comprehensive payment reconciliation system with webhook processing and real-time dashboard",
+  "main": "backend/server.js",
+  "scripts": {
+    "install-all": "cd backend && npm install && cd ../frontend && npm install",
+    "start": "cd backend && npm start",
+    "dev": "concurrently \"cd backend && npm run dev\" \"cd frontend && npm start\"",
+    "test": "cd backend && npm test",
+    "setup-db": "mysql -u root -p < database/init.sql && mysql -u root -p < database/sample_data.sql"
+  },
+  "keywords": [
+    "payment",
+    "reconciliation",
+    "webhook",
+    "nodejs",
+    "react",
+    "mysql",
+    "express"
+  ],
+  "author": "Payment Reconciliation Team",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/payment-reconciliation-engine.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-username/payment-reconciliation-engine/issues"
+  },
+  "homepage": "https://github.com/your-username/payment-reconciliation-engine#readme"
+}
